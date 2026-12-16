@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voter Information | VoteConnect</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background:
+              radial-gradient(circle at top left, #263044, transparent 40%),
+              #090d19;
+      color: #f5f0e6;
+      line-height: 1.7;
+    }
+
+    .navbar {
+      background: rgba(16, 24, 39, 0.96);
+      border-bottom: 1px solid #46516a;
+      color: #ead5a5;
+      padding: 22px 7%;
+      font-size: 25px;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 45px auto;
+      padding: 35px;
+      background: linear-gradient(145deg, #18243a, #111a2b);
+      border: 1px solid #344057;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .eyebrow {
+      color: #c9a765;
+      font-size: 12px;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      color: #ead5a5;
+      font: 36px Georgia, serif;
+      margin-bottom: 12px;
+    }
+
+    .intro {
+      color: #b9c3d2;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      padding: 24px 0;
+      border-bottom: 1px solid #344057;
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      color: #ead5a5;
+      font: 22px Georgia, serif;
+      margin-bottom: 15px;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+      color: #c3ccda;
+    }
+
+    li {
+      padding: 5px 0;
+    }
+
+    .section p {
+      color: #aeb9ca;
+      margin-top: 13px;
+    }
+
+    .official-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, #ead5a5, #b88b42);
+      color: #111827;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .official-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(201, 167, 101, 0.2);
+    }
+
+    .section a:not(.official-link) {
+      color: #e6c987;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .section a:not(.official-link):hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 11px 18px;
+      border: 1px solid #c9a765;
+      border-radius: 8px;
+      color: #ead5a5;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .back:hover {
+      background: #c9a765;
+      color: #111827;
+    }
+
+    .note {
+      background: #0c1423;
+      border-left: 3px solid #c9a765;
+      padding: 15px 18px;
+      border-radius: 7px;
+      margin-top: 18px;
+      color: #c3ccda;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #758197;
+      border-top: 1px solid #28344a;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 18px 5%;
+        font-size: 22px;
+      }
+
+      .container {
+        margin: 22px 14px;
+        padding: 23px 19px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="navbar">
+  VoteConnect
+</div>
+
+<div class="container">
+
+  <div class="eyebrow">KNOW YOUR RIGHTS / MAKE YOUR VOICE COUNT</div>
+
+  <h1>Voter Information</h1>
+
+  <p class="intro">
+    Learn about voter registration and important election services in India.
+    Stay informed and take an active part in democracy.
+  </p>
+
+  <div class="section">
+    <h2>01. Who Can Register as a Voter?</h2>
+
+    <ul>
+      <li>You must be an Indian citizen.</li>
+      <li>You must be at least 18 years old on a qualifying date.</li>
+      <li>You must ordinarily reside in the constituency where you apply.</li>
+      <li>You must not be disqualified under election laws.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>02. Documents Required</h2>
+
+    <ul>
+      <li>Recent passport-size photograph.</li>
+      <li>Age proof, such as a birth certificate or other accepted document.</li>
+      <li>Address proof, such as an accepted utility bill or bank passbook.</li>
+    </ul>
+
+    <div class="note">
+      <strong>Important:</strong>
+      Check the official application instructions for the currently accepted documents.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>03. How to Register?</h2>
+
+    <ol>
+      <li>Visit the official Voters' Service Portal.</li>
+      <li>Select the new voter registration service (Form 6).</li>
+      <li>Fill in the required details.</li>
+      <li>Upload the requested documents.</li>
+      <li>Submit the application and save your reference number.</li>
+      <li>Track your application through the official portal.</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>04. Official Election Services</h2>
+
+    <p>
+      Use the Election Commission of India's official portal
+      for registration, corrections and voter-related services.
+    </p>
+
+    <a class="official-link"
+       href="https://voters.eci.gov.in/"
+       target="_blank"
+       rel="noopener noreferrer">
+      Visit Voters' Service Portal ↗
+    </a>
+
+    <p>
+      You can also visit the
+      <a href="https://www.eci.gov.in/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Election Commission of India website
+      </a>.
+    </p>
+  </div>
+
+  <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+</div>
+
+<footer>
+  © 2026 VOTECONNECT · YOUR VOTE. YOUR VOICE. YOUR CHOICE.
+</footer>
+
+</body>
+</html>

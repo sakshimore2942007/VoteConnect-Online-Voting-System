@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Results | VoteConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #090d19;
+            color: #f5f0e6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #101827;
+            border-bottom: 1px solid #3b3040;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            color: #ead5a5;
+            font-family: Georgia, serif;
+        }
+
+        header a {
+            color: #ead5a5;
+            text-decoration: none;
+        }
+
+        header a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 18px;
+        }
+
+        .eyebrow {
+            color: #c9a765;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: #ead5a5;
+            font: 38px Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #aab2c2;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .election-card {
+            background: #121b2d;
+            border: 1px solid #3a465b;
+            padding: 28px;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .election-card h2 {
+            color: #ead5a5;
+            font: 26px Georgia, serif;
+            margin-bottom: 13px;
+        }
+
+        .election-card > p {
+            color: #aab2c2;
+            line-height: 1.6;
+        }
+
+        .total-box {
+            margin: 22px 0;
+            padding: 22px;
+            background: linear-gradient(120deg, #302719, #171b25);
+            border: 1px solid #8c7041;
+            border-radius: 12px;
+        }
+
+        .total-box p {
+            color: #d7c49b;
+            margin-bottom: 9px;
+        }
+
+        .total-box h2 {
+            color: #f0dba9;
+            font: 38px Georgia, serif;
+        }
+
+        .winner-card {
+            background: radial-gradient(circle at top, #47391f, #171b25 70%);
+            border: 2px solid #c9a765;
+            border-radius: 17px;
+            padding: 30px;
+            margin: 25px 0;
+            text-align: center;
+            animation: winner-glow 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes winner-glow {
+            from {
+                box-shadow: 0 0 12px rgba(201, 167, 101, 0.1);
+            }
+            to {
+                box-shadow: 0 0 32px rgba(201, 167, 101, 0.35);
+            }
+        }
+
+        .winner-card h2 {
+            color: #f0dba9;
+            font: 28px Georgia, serif;
+            margin-bottom: 18px;
+        }
+
+        .winner-logo {
+            width: 145px;
+            height: 145px;
+            object-fit: contain;
+            background: #f5f0e6;
+            border-radius: 50%;
+            padding: 12px;
+            border: 3px solid #d4b36e;
+            margin: 15px auto;
+        }
+
+        .winner-name {
+            color: #f5e5bd;
+            font: 29px Georgia, serif;
+            margin: 12px 0;
+        }
+
+        .winner-party {
+            color: #c9b78f;
+        }
+
+        .winner-votes {
+            color: #ead5a5;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .tie-card {
+            background: #17243a;
+            border: 1px solid #7189ad;
+            border-radius: 14px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .tie-card h2 {
+            color: #d8e6ff;
+        }
+
+        .tie-candidate {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 18px;
+            color: #e3eaf5;
+            gap: 8px;
+        }
+
+        .tie-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            background: #f5f0e6;
+            border-radius: 50%;
+            padding: 8px;
+        }
+
+        .no-winner, .notice {
+            padding: 22px;
+            border-radius: 12px;
+            margin: 20px 0;
+            line-height: 1.7;
+        }
+
+        .no-winner {
+            background: #25212a;
+            color: #e8c9ce;
+            border: 1px solid #75434d;
+            text-align: center;
+        }
+
+        .notice {
+            background: #2e291d;
+            color: #ead5a5;
+            border: 1px solid #80683f;
+        }
+
+        .result-row {
+            padding: 22px 0;
+            border-bottom: 1px solid #354056;
+        }
+
+        .candidate-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .candidate-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .candidate-logo, .logo-placeholder {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #f5f0e6;
+            border: 1px solid #8c7041;
+            padding: 5px;
+        }
+
+        .logo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .candidate-heading h3 {
+            color: #ead5a5;
+            margin-bottom: 6px;
+        }
+
+        .candidate-heading p {
+            color: #aab2c2;
+            font-size: 14px;
+        }
+
+        .votes {
+            color: #ead5a5;
+            font-weight: bold;
+        }
+
+        .progress {
+            height: 11px;
+            background: #30394a;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a77b35, #f0dba9);
+            border-radius: 20px;
+        }
+
+        .percentage {
+            color: #aab2c2;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ead5a5, #b88b42);
+            color: #111827;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 22px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(201, 167, 101, 0.2);
+        }
+
+        .empty {
+            color: #aab2c2;
+            padding: 20px 0;
+        }
+
+        /* =================================
+           LIVE CONFETTI CELEBRATION EFFECT
+           ================================= */
+
+        #confetti-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: var(--start-y);
+            width: var(--size);
+            height: calc(var(--size) * 1.7);
+            background: var(--color);
+            opacity: 0;
+            border-radius: 2px;
+            will-change: transform, opacity;
+            animation: confetti-explosion var(--duration) cubic-bezier(.15,.65,.35,1) forwards;
+            animation-delay: var(--delay);
+        }
+
+        .confetti-piece.ribbon {
+            width: calc(var(--size) * 0.55);
+            height: calc(var(--size) * 2.8);
+            border-radius: 50%;
+        }
+
+        @keyframes confetti-explosion {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 0, 0) rotate(0deg);
+            }
+
+            12% {
+                opacity: 1;
+            }
+
+            35% {
+                opacity: 1;
+                transform:
+                        translate3d(var(--travel-x), -220px, 0)
+                        rotate(var(--rotation));
+            }
+
+            65% {
+                opacity: 0.9;
+                transform:
+                        translate3d(var(--travel-x), 100px, 0)
+                        rotate(calc(var(--rotation) * 2));
+            }
+
+            100% {
+                opacity: 0;
+                transform:
+                        translate3d(var(--travel-x), 110vh, 0)
+                        rotate(calc(var(--rotation) * 3));
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .election-card {
+                padding: 19px;
+            }
+
+            h1 {
+                font-size: 31px;
+            }
+
+            .winner-logo {
+                width: 115px;
+                height: 115px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- CONFETTI LAYER -->
+<div id="confetti-container"></div>
+
+<header>
+    <h2>✦ VoteConnect / Results</h2>
+    <a th:href="@{/admin/dashboard}">← Admin Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="eyebrow">OFFICIAL PLATFORM REPORT</div>
+
+    <h1>Election Results</h1>
+
+    <p class="subtitle">
+        A detailed view of candidate performance and final voting statistics.
+    </p>
+
+    <div class="election-card">
+
+        <h2 th:text="${election.title}">Election Title</h2>
+
+        <p th:text="${election.description}">
+            Election Description
+        </p>
+
+        <div th:if="${!resultsAvailable}" class="notice">
+            <strong>Results Not Available Yet!</strong>
+            <p>
+                Voting is still open or the scheduled election end time has not been reached.
+                Final results will be available after voting closes.
+            </p>
+        </div>
+
+        <div th:if="${resultsAvailable}">
+
+            <div class="total-box">
+                <p>TOTAL VOTES CAST</p>
+                <h2 th:text="${totalVotes}">0</h2>
+            </div>
+
+            <!-- WINNER ANNOUNCEMENT -->
+            <div th:if="${!noVotes and !isTie}" class="winner-card">
+
+                <h2>🏆 Election Winner 🏆</h2>
+
+                <div th:each="winner : ${winners}">
+
+                    <img th:if="${winner.logoPath != null and !winner.logoPath.isEmpty()}"
+                         th:src="@{${winner.logoPath}}"
+                         alt="Winner Logo"
+                         class="winner-logo">
+
+                    <div class="winner-name"
+                         th:text="${winner.name}">
+                        Candidate Name
+                    </div>
+
+                    <p class="winner-party"
+                       th:text="${winner.partyName}">
+                        Party Name
+                    </p>
+
+                    <p class="winner-votes">
+                        <span th:text="${winnerVoteCounts.get(winner.id)}">0</span>
+                        Votes Received 🎉
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- TIE ANNOUNCEMENT -->
+            <div th:if="${isTie}" class="tie-card">
+
+                <h2>🤝 Election Result: Tie!</h2>
+
+                <p>The following candidates received equal highest votes.</p>
+
+                <div th:each="winner : ${winners}"
+                     class="tie-candidate">
+
+                    <img th:if="${winner.logoPath != null and !winner.logoPath.isEmpty()}"
+                         th:src="@{${winner.logoPath}}"
+                         alt="Candidate Logo"
+                         class="tie-logo">
+
+                    <strong th:text="${winner.name}">
+                        Candidate Name
+                    </strong>
+
+                    <span th:text="${winner.partyName}">
+                        Party Name
+                    </span>
+
+                </div>
+            </div>
+
+            <!-- NO VOTES -->
+            <div th:if="${noVotes}" class="no-winner">
+
+                <h3>No Winner Can Be Declared</h3>
+
+                <p>No votes were cast in this election.</p>
+
+            </div>
+
+            <!-- CANDIDATE-WISE RESULTS -->
+            <h2>Candidate-wise Results</h2>
+
+            <div th:if="${#lists.isEmpty(results)}"
+                 class="empty">
+                No candidates found for this election.
+            </div>
+
+            <div th:each="result : ${results}"
+                 class="result-row">
+
+                <div class="candidate-heading">
+
+                    <div class="candidate-info">
+
+                        <img th:if="${result.logoPath != null and !result.logoPath.isEmpty()}"
+                             th:src="@{${result.logoPath}}"
+                             alt="Candidate Logo"
+                             class="candidate-logo">
+
+                        <div th:unless="${result.logoPath != null and !result.logoPath.isEmpty()}"
+                             class="logo-placeholder">
+                            🗳️
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                <span th:text="${result.symbol}">🗳️</span>
+                                <span th:text="${result.name}">Candidate Name</span>
+                            </h3>
+
+                            <p th:text="${result.partyName}">
+                                Party Name
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="votes">
+                        <span th:text="${result.votes}">0</span> Votes
+                    </span>
+
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill"
+                         th:style="'width:' + ${result.percentage} + '%'">
+                    </div>
+                </div>
+
+                <p class="percentage">
+                    <span th:text="${result.percentage}">0.00</span>
+                    % of total votes
+                </p>
+
+            </div>
+
+        </div>
+
+        <a th:href="@{/admin/dashboard}"
+           class="back-btn">
+            ← Back to Admin Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<!-- LIVE CONFETTI JAVASCRIPT -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const container = document.getElementById("confetti-container");
+
+        if (!container) return;
+
+        const colors = [
+            "#f5d98b",
+            "#e8b84d",
+            "#f7f0d5",
+            "#e879a9",
+            "#b48aff",
+            "#55c9e8",
+            "#6ed6a3",
+            "#ff8b68",
+            "#ffffff"
+        ];
+
+        function createBurst(side) {
+
+            const particleCount = 65;
+
+            for (let i = 0; i < particleCount; i++) {
+
+                const piece = document.createElement("div");
+
+                const size = Math.random() * 8 + 5;
+                const travel = Math.random() * 420 + 100;
+
+                const horizontalDirection =
+                    side === "left" ? travel : -travel;
+
+                const verticalPosition =
+                    Math.random() * 35 + 55;
+
+                piece.className = "confetti-piece";
+
+                if (Math.random() > 0.65) {
+                    piece.classList.add("ribbon");
+                }
+
+                piece.style.left = side === "left" ? "0" : "100%";
+                piece.style.right = side === "right" ? "0" : "auto";
+
+                piece.style.setProperty("--color",
+                    colors[Math.floor(Math.random() * colors.length)]);
+
+                piece.style.setProperty("--size", size + "px");
+                piece.style.setProperty("--start-y", verticalPosition + "vh");
+                piece.style.setProperty("--travel-x", horizontalDirection + "px");
+
+                piece.style.setProperty("--rotation",
+                    (Math.random() * 900 - 450) + "deg");
+
+                piece.style.setProperty("--duration",
+                    (Math.random() * 2.5 + 3) + "s");
+
+                piece.style.setProperty("--delay",
+                    (Math.random() * 0.7) + "s");
+
+                container.appendChild(piece);
+
+                piece.addEventListener("animationend", function () {
+                    piece.remove();
+                }, { once: true });
+            }
+        }
+
+        // Simultaneous celebration from BOTH sides on every page opening.
+        createBurst("left");
+        createBurst("right");
+
+    });
+</script>
+
+</body>
+</html>

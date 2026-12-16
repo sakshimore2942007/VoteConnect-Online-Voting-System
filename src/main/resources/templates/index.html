@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VoteConnect | Your Vote, Your Voice</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --midnight: #090d19;
+            --navy: #10182a;
+            --panel: #151f33;
+            --gold: #c9a765;
+            --gold-light: #ead5a5;
+            --cream: #f5f0e6;
+            --muted: #a5adbd;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--midnight);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 19px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(9, 13, 25, 0.94);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(201, 167, 101, 0.18);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--cream);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 29px;
+        }
+
+        nav a {
+            color: #c4cad5;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-btn {
+            padding: 11px 21px;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            color: var(--gold-light);
+        }
+
+        .nav-btn:hover {
+            background: var(--gold);
+            color: var(--midnight);
+        }
+
+        .register-btn {
+            background: var(--gold);
+            color: var(--midnight);
+        }
+
+        .register-btn:hover {
+            background: var(--gold-light);
+            color: var(--midnight);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 660px;
+            padding: 100px 8%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 55px;
+            position: relative;
+            overflow: hidden;
+            background:
+                    radial-gradient(ellipse at 80% 40%, rgba(111, 83, 42, 0.19), transparent 40%),
+                    linear-gradient(120deg, #090d19, #111b30 65%, #101525);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 167, 101, 0.10);
+            right: 5%;
+            top: 12%;
+            box-shadow:
+                    0 0 0 35px rgba(201, 167, 101, 0.025),
+                    0 0 0 75px rgba(201, 167, 101, 0.02);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 10px 17px;
+            border: 1px solid rgba(201, 167, 101, 0.4);
+            border-radius: 30px;
+            color: var(--gold-light);
+            background: rgba(201, 167, 101, 0.08);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+            margin-bottom: 27px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(43px, 5.5vw, 68px);
+            line-height: 1.12;
+            margin-bottom: 24px;
+            color: var(--cream);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 590px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 27px;
+            border-radius: 6px;
+            background: var(--gold);
+            color: var(--midnight);
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 9px 25px rgba(201, 167, 101, 0.18);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-light);
+            border: 1px solid rgba(201, 167, 101, 0.6);
+        }
+
+        .btn-outline:hover {
+            background: rgba(201, 167, 101, 0.12);
+            color: var(--gold-light);
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 390px;
+        }
+
+        .election-card {
+            width: 100%;
+            max-width: 370px;
+            padding: 35px;
+            text-align: center;
+            border: 1px solid rgba(201, 167, 101, 0.38);
+            border-radius: 18px;
+            background: linear-gradient(145deg, #1a263d, #101827);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+            transform: rotate(2deg);
+        }
+
+        .election-icon {
+            width: 105px;
+            height: 105px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border: 1px solid rgba(201, 167, 101, 0.55);
+            border-radius: 50%;
+            background: rgba(201, 167, 101, 0.09);
+            font-size: 51px;
+        }
+
+        .election-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--gold-light);
+            margin-bottom: 12px;
+        }
+
+        .election-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .card-divider {
+            height: 1px;
+            background: rgba(201, 167, 101, 0.25);
+            margin: 25px 0;
+        }
+
+        .card-message {
+            color: var(--cream);
+            font-size: 13px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .floating-star {
+            position: absolute;
+            color: var(--gold);
+            font-size: 28px;
+        }
+
+        .star-one {
+            top: 28px;
+            right: 13%;
+        }
+
+        .star-two {
+            bottom: 40px;
+            left: 9%;
+            font-size: 20px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding: 90px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 48px;
+        }
+
+        .section-tag {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 43px);
+            color: var(--cream);
+            margin-bottom: 17px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* SERVICES */
+
+        .features {
+            background: #0c1220;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            padding: 32px 25px;
+            background: linear-gradient(145deg, #172238, #111a2b);
+            border: 1px solid rgba(201, 167, 101, 0.15);
+            border-radius: 12px;
+            transition: 0.35s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 167, 101, 0.65);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(201, 167, 101, 0.12);
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .card h3 {
+            color: var(--gold-light);
+            font-size: 18px;
+            margin-bottom: 13px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* HOW IT WORKS */
+
+        .steps {
+            background:
+                    radial-gradient(ellipse at 50% 0%, rgba(201, 167, 101, 0.08), transparent 55%),
+                    #111a2b;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--midnight);
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: #0c1220;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+            padding: 42px;
+            border: 1px solid rgba(201, 167, 101, 0.2);
+            border-radius: 14px;
+            background: linear-gradient(145deg, #172238, #111a2b);
+            color: #c1c8d5;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .about-content p + p {
+            margin-top: 17px;
+        }
+
+        .about-highlight {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        /* CTA */
+
+        .cta {
+            padding: 85px 8%;
+            text-align: center;
+            background:
+                    radial-gradient(ellipse at center, rgba(201, 167, 101, 0.18), transparent 65%),
+                    linear-gradient(135deg, #18243a, #0d1423);
+            border-top: 1px solid rgba(201, 167, 101, 0.2);
+            border-bottom: 1px solid rgba(201, 167, 101, 0.2);
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 43px);
+            margin-bottom: 17px;
+        }
+
+        .cta p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 7%;
+            text-align: center;
+            background: #070b14;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2.2;
+        }
+
+        footer strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: var(--gold-light);
+        }
+
+        footer a {
+            color: var(--gold);
+            margin: 0 7px;
+        }
+
+        footer a:hover {
+            color: var(--cream);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 80px 7%;
+                gap: 25px;
+            }
+
+            .hero p {
+                margin: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                min-height: 350px;
+            }
+
+            nav {
+                gap: 17px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+                padding: 18px 5%;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .nav-btn {
+                padding: 9px 13px;
+            }
+
+            .hero {
+                padding: 70px 6%;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .election-card {
+                padding: 27px;
+            }
+
+            .section {
+                padding: 70px 6%;
+            }
+
+            .about-content {
+                padding: 25px;
+            }
+
+            .cta {
+                padding: 70px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">Vote<span>Connect</span> ✦</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+        <a href="/login" class="nav-btn">Login</a>
+        <a href="/register" class="nav-btn register-btn">Register</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            ✦ Your Digital Voter Assistance Platform
+        </div>
+
+        <h1>
+            Your Vote.<br>
+            Your Voice.<br>
+            <span>Your Future.</span>
+        </h1>
+
+        <p>
+            Making election participation simpler and more accessible.
+            Connect with voter information, receive family assistance
+            and stay informed through one convenient digital platform.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/register" class="btn">Get Started &nbsp; →</a>
+            <a href="/login" class="btn btn-outline">Login to Your Account</a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <span class="floating-star star-one">✦</span>
+        <span class="floating-star star-two">✧</span>
+
+        <div class="election-card">
+
+            <div class="election-icon">🗳️</div>
+
+            <h2>Every Vote Matters</h2>
+
+            <p>
+                A platform designed to bring voters,
+                families and election information together.
+            </p>
+
+            <div class="card-divider"></div>
+
+            <div class="card-message">
+                YOUR CHOICE. YOUR DEMOCRACY.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES SECTION -->
+
+<section class="section features" id="services">
+
+    <div class="section-heading">
+        <div class="section-tag">What We Offer</div>
+
+        <h2>Designed Around Every Voter</h2>
+
+        <p class="section-description">
+            Explore useful election information and assistance
+            through a simple and accessible digital platform.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🗳️</div>
+            <h3>Voter Information</h3>
+            <p>
+                Access useful voter registration information
+                and official election resources.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📍</div>
+            <h3>Polling Station Guide</h3>
+            <p>
+                Learn how to find your assigned polling station
+                using official election resources.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👴</div>
+            <h3>Senior Citizen Support</h3>
+            <p>
+                Get simple guidance with readable text
+                and easy-to-use navigation.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👨‍👩‍👧</div>
+            <h3>Family Assistance</h3>
+            <p>
+                Help family members access voter information
+                and request assistance.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="section steps" id="how-it-works">
+
+    <div class="section-heading">
+        <div class="section-tag">Simple Process</div>
+
+        <h2>How VoteConnect Works</h2>
+
+        <p class="section-description">
+            Your journey through VoteConnect in four simple steps.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="step-number">01</div>
+            <h3>Create Account</h3>
+            <p>
+                Register as a voter or family member
+                to access your account.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="step-number">02</div>
+            <h3>Login</h3>
+            <p>
+                Sign in using your registered
+                email and password.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="step-number">03</div>
+            <h3>Explore & Participate</h3>
+            <p>
+                Access available election information
+                and participate when eligible.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="step-number">04</div>
+            <h3>View Results</h3>
+            <p>
+                Check election results when they
+                become available.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="section about" id="about">
+
+    <div class="section-heading">
+        <div class="section-tag">Who We Are</div>
+        <h2>About VoteConnect</h2>
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            <span class="about-highlight">VoteConnect</span> is a voter
+            assistance and accessibility platform designed to make
+            election-related information easier to understand and access.
+        </p>
+
+        <p>
+            Our goal is to provide a simple digital experience
+            for voters, senior citizens and family members
+            who need election-related guidance.
+        </p>
+
+        <p>
+            VoteConnect also provides a demonstration election
+            and voting module within the platform. It is not an
+            official government election system.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <div class="section-tag">Be Part of the Change</div>
+
+    <h2>Ready to Get Connected?</h2>
+
+    <p>
+        Create your VoteConnect account and explore the platform.
+    </p>
+
+    <a href="/register" class="btn">Register Now &nbsp; →</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p><strong>VoteConnect ✦</strong></p>
+
+    <p>Voter Assistance & Digital Election Platform</p>
+
+    <p>© 2026 VoteConnect. All Rights Reserved.</p>
+
+    <p>
+        <a href="/">Home</a> |
+        <a href="/login">Login</a> |
+        <a href="/register">Register</a>
+    </p>
+
+</footer>
+
+</body>
+</html>

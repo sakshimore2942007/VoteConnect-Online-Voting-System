@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cast Your Vote | VoteConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                    radial-gradient(circle at top left, #263044, transparent 40%),
+                    #090d19;
+            color: #f5f0e6;
+        }
+
+        header {
+            background: rgba(16, 24, 39, 0.96);
+            border-bottom: 1px solid #46516a;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #ead5a5;
+            font: 26px Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        header a {
+            color: #ead5a5;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: #c9a765;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 14px;
+        }
+
+        .heading h1 {
+            color: #ead5a5;
+            font: 38px Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #aab5c5;
+            line-height: 1.7;
+        }
+
+        .election-info {
+            background: linear-gradient(145deg, #1c2940, #121c2e);
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            border: 1px solid #46516a;
+            border-left: 4px solid #c9a765;
+        }
+
+        .election-label {
+            color: #c9a765;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .election-info h2 {
+            color: #ead5a5;
+            font: 27px Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .election-info p {
+            color: #b9c3d2;
+            line-height: 1.7;
+        }
+
+        .candidate-heading {
+            color: #ead5a5;
+            font: 25px Georgia, serif;
+            margin-bottom: 8px;
+        }
+
+        .candidate-subtitle {
+            color: #8997ab;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .candidate-card {
+            background: linear-gradient(145deg, #18243a, #111a2b);
+            padding: 23px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #344057;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .candidate-card:hover {
+            border-color: #c9a765;
+            transform: translateY(-3px);
+        }
+
+        .candidate-card:has(input:checked) {
+            border: 2px solid #c9a765;
+            background: linear-gradient(145deg, #28334a, #19243a);
+            box-shadow: 0 8px 25px rgba(201, 167, 101, 0.12);
+        }
+
+        .candidate-card input {
+            width: 21px;
+            height: 21px;
+            accent-color: #c9a765;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .candidate-logo {
+            width: 82px;
+            height: 82px;
+            background: #f5f0e6;
+            border: 2px solid #c9a765;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .candidate-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+        }
+
+        .symbol {
+            width: 100%;
+            height: 100%;
+            background: #e9d8ad;
+            color: #172238;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: bold;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .candidate-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .candidate-details h3 {
+            color: #ead5a5;
+            font: 23px Georgia, serif;
+            margin-bottom: 9px;
+        }
+
+        .candidate-details p {
+            color: #aab5c5;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+
+        .candidate-details strong {
+            color: #e6c987;
+        }
+
+        .selection-tag {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            background: #28344a;
+            color: #c9a765;
+            border: 1px solid #46516a;
+            border-radius: 20px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .submit-area {
+            background: linear-gradient(145deg, #18243a, #111a2b);
+            border: 1px solid #46516a;
+            padding: 30px 20px;
+            border-radius: 14px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .warning {
+            color: #f0ca83;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ead5a5, #b88b42);
+            color: #111827;
+            border: none;
+            padding: 15px 38px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(201, 167, 101, 0.2);
+        }
+
+        .secure-note {
+            color: #758197;
+            font-size: 11px;
+            margin-top: 17px;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 35px;
+            border-top: 1px solid #28344a;
+            color: #758197;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            header h2 {
+                font-size: 21px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 15px;
+            }
+
+            .heading h1 {
+                font-size: 30px;
+            }
+
+            .candidate-card {
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .candidate-logo {
+                width: 62px;
+                height: 62px;
+            }
+
+            .candidate-details h3 {
+                font-size: 18px;
+            }
+
+            .candidate-details p {
+                font-size: 12px;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>VoteConnect</h2>
+    <a th:href="@{/voter/elections}">← Back to Elections</a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <div class="eyebrow">YOUR VOTE MATTERS</div>
+        <h1>Cast Your Vote</h1>
+        <p>Review the candidates carefully and select ONE candidate.</p>
+    </div>
+
+    <div class="election-info">
+        <div class="election-label">CURRENT ELECTION</div>
+
+        <h2 th:text="${election.title}">Election Title</h2>
+
+        <p th:text="${election.description}">
+            Election Description
+        </p>
+    </div>
+
+    <h2 class="candidate-heading">Meet Your Candidates</h2>
+
+    <p class="candidate-subtitle">
+        Select your preferred candidate by choosing the circle beside their name.
+    </p>
+
+    <form th:action="@{/voter/vote}" method="post">
+
+        <input type="hidden"
+               name="electionId"
+               th:value="${election.id}">
+
+        <div th:each="candidate : ${candidates}"
+             class="candidate-card">
+
+            <input type="radio"
+                   name="candidateId"
+                   th:value="${candidate.id}"
+                   required>
+
+            <div class="candidate-logo">
+
+                <!-- DISPLAY CANDIDATE LOGO IF AVAILABLE -->
+                <img th:if="${candidate.logoPath != null and !candidate.logoPath.isEmpty()}"
+                     th:src="@{${candidate.logoPath}}"
+                     th:alt="${candidate.name + ' logo'}">
+
+                <!-- OTHERWISE DISPLAY ELECTION SYMBOL -->
+                <div class="symbol"
+                     th:if="${candidate.logoPath == null or candidate.logoPath.isEmpty()}"
+                     th:text="${candidate.symbol != null and !candidate.symbol.isBlank() ? candidate.symbol : '🗳️'}">
+                    Symbol
+                </div>
+
+            </div>
+
+            <div class="candidate-details">
+
+                <h3 th:text="${candidate.name}">
+                    Candidate Name
+                </h3>
+
+                <p>
+                    Party:
+                    <strong th:text="${candidate.partyName}">
+                        Party Name
+                    </strong>
+                </p>
+
+                <p th:text="${candidate.description}">
+                    Candidate Description
+                </p>
+
+                <span class="selection-tag">CANDIDATE</span>
+
+            </div>
+
+        </div>
+
+        <div class="submit-area">
+
+            <p class="warning">
+                ⚠️ IMPORTANT: Your vote cannot be changed after submission.
+                Please verify your selection before proceeding.
+            </p>
+
+            <button type="submit" class="submit-btn">
+                ✓ Submit My Vote
+            </button>
+
+            <p class="secure-note">
+                VOTECONNECT · YOUR CHOICE MATTERS
+            </p>
+
+        </div>
+
+    </form>
+
+</div>
+
+<footer>
+    © 2026 VOTECONNECT · YOUR VOTE. YOUR VOICE. YOUR CHOICE.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | VoteConnect</title>
+    <style>
+        * { box-sizing:border-box; }
+        body { margin:0; min-height:100vh; font-family:Arial,sans-serif; background:radial-gradient(circle at top left,#263044,#090d19 65%); color:#f5f0e6; }
+        .navbar { background:#101827; border-bottom:1px solid #3a3040; padding:20px 7%; color:#ead5a5; font:25px Georgia,serif; }
+        .container { max-width:700px; margin:45px auto; padding:32px; background:#121b2d; border:1px solid #344057; border-radius:17px; box-shadow:0 20px 55px #0006; }
+        .eyebrow { color:#c9a765; font-size:11px; letter-spacing:4px; margin-bottom:12px; }
+        h1 { color:#ead5a5; font:34px Georgia,serif; margin-bottom:10px; }
+        .intro { color:#aab2c2; margin-bottom:20px; }
+        .avatar { width:75px; height:75px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(135deg,#ead5a5,#9b743b); color:#142033; font-size:31px; margin:22px 0; }
+        .detail { padding:17px 0; border-bottom:1px solid #344057; }
+        .label { color:#9da8bb; font-size:12px; letter-spacing:1px; margin-bottom:7px; text-transform:uppercase; }
+        .value { color:#f5e8c8; font-size:17px; font-weight:bold; overflow-wrap:anywhere; }
+        .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+        .button { display:inline-block; padding:12px 19px; background:linear-gradient(135deg,#ead5a5,#b88b42); color:#111827; text-decoration:none; border-radius:8px; font-weight:bold; font-size:14px; }
+        .button.secondary { background:transparent; border:1px solid #92764a; color:#ead5a5; }
+        .button:hover { filter:brightness(1.1); }
+        @media(max-width:600px) { .container { margin:25px 15px; padding:24px 19px; } h1 { font-size:29px; } }
+    </style>
+</head>
+<body>
+<div class="navbar">VoteConnect</div>
+<div class="container">
+    <div class="eyebrow">YOUR ACCOUNT / PERSONAL DETAILS</div>
+    <h1>My Profile</h1>
+    <p class="intro">Your registered VoteConnect account information.</p>
+
+    <div class="avatar">♙</div>
+
+    <div class="detail">
+        <div class="label">Full Name</div>
+        <div class="value" th:text="${user.fullName}">User Name</div>
+    </div>
+
+    <div class="detail">
+        <div class="label">Email Address</div>
+        <div class="value" th:text="${user.email}">user@email.com</div>
+    </div>
+
+    <div class="detail">
+        <div class="label">Mobile Number</div>
+        <div class="value" th:text="${user.mobile}">Mobile Number</div>
+    </div>
+
+    <div class="detail">
+        <div class="label">Account Role</div>
+        <div class="value" th:text="${user.role}">VOTER</div>
+    </div>
+
+    <div class="actions">
+        <a href="/edit-profile" class="button">Edit Profile</a>
+        <a href="/change-password" class="button secondary">Change Password</a>
+        <a href="/dashboard" class="button secondary">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Maven
+target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Environment and secrets
+.env
+app_pass.txt
+src/main/resources/application.properties
+
+# Operating system
+.DS_Store
+Thumbs.db
+# VoteConnect private files
+.env
+app_pass.txt
+/src/main/resources/application.properties

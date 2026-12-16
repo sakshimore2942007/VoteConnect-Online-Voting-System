@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Assistance | VoteConnect</title>
+    <style>
+        * { box-sizing:border-box; }
+        body { margin:0; font-family:Arial,sans-serif; background:#0d1917; color:#f5f0e6; line-height:1.7; }
+        .navbar { background:#132923; border-bottom:1px solid #466b57; padding:20px 7%; color:#e8d7ad; font:24px Georgia,serif; }
+        .container { max-width:900px; margin:38px auto; padding:20px; }
+        .eyebrow { color:#b8c99a; font-size:12px; letter-spacing:4px; margin-bottom:12px; }
+        h1 { color:#f0e4c7; font:38px Georgia,serif; margin-bottom:10px; }
+        .intro { color:#b7c6bc; margin-bottom:28px; }
+        .section { background:#172a23; border:1px solid #385947; border-radius:14px; padding:24px; margin:17px 0; }
+        h2 { color:#d7c99f; font:23px Georgia,serif; margin-bottom:12px; }
+        ul { padding-left:22px; color:#d0d9d1; }
+        li { margin:8px 0; }
+        .help-box { background:#26372a; border-left:4px solid #c6ae72; padding:19px; border-radius:9px; margin-top:20px; color:#eadfc4; }
+        .official-link { display:inline-block; margin-top:12px; padding:12px 18px; background:#d5c18f; color:#15231c; text-decoration:none; border-radius:8px; font-weight:bold; }
+        .official-link:hover { background:#f0e4c7; }
+        .back { display:inline-block; margin-top:24px; color:#d7c99f; text-decoration:none; font-weight:bold; }
+        @media(max-width:600px) { .container { margin:22px auto; } h1 { font-size:31px; } .section { padding:19px; } }
+    </style>
+</head>
+<body>
+<div class="navbar">VoteConnect</div>
+<div class="container">
+    <div class="eyebrow">CARE & SUPPORT</div>
+    <h1>Election Assistance</h1>
+    <p class="intro">Helpful guidance for senior citizens, persons with disabilities and family members.</p>
+
+    <div class="section">
+        <h2>01 / Assistance for Senior Citizens</h2>
+        <ul>
+            <li>Check the availability of accessible facilities at your polling station.</li>
+            <li>Ask election officials about priority arrangements, where applicable.</li>
+            <li>Contact your Booth Level Officer for guidance.</li>
+            <li>Ask about applicable home-voting provisions and eligibility.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>02 / Assistance for Persons with Disabilities</h2>
+        <ul>
+            <li>Check wheelchair accessibility and ramp availability.</li>
+            <li>Ask about wheelchair and volunteer assistance.</li>
+            <li>Check for facilities such as accessible toilets and signage.</li>
+            <li>Contact election officials about applicable support services.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>03 / Family Member Assistance</h2>
+        <ul>
+            <li>Help family members understand voter registration procedures.</li>
+            <li>Help them check their electoral details through official services.</li>
+            <li>Help them identify their assigned polling station.</li>
+            <li>Assist with travel planning and accessibility enquiries.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>04 / Important Helpline</h2>
+        <p>Election Commission of India voter helpline: <strong>1950</strong></p>
+        <p>Contact your local BLO for constituency-specific assistance.</p>
+        <a class="official-link" href="https://www.eci.gov.in/" target="_blank" rel="noopener noreferrer">Visit Election Commission Website ↗</a>
+    </div>
+
+    <div class="help-box">
+        <strong>Important:</strong>
+        Assistance facilities and eligibility may vary according to election rules and local arrangements. Confirm details with official election authorities.
+    </div>
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+</div>
+</body>
+</html>

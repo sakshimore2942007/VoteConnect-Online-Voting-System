@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | VoteConnect</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+    body { background:#0b1220; color:#f5f0e6; min-height:100vh; }
+    header { background:#111c30; border-bottom:1px solid #344057; padding:20px 7%; display:flex; justify-content:space-between; align-items:center; }
+    header h2 { color:#ead5a5; font:25px Georgia,serif; letter-spacing:1px; }
+    .logout { background:#ead5a5; color:#142033; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:bold; }
+    .main { max-width:1250px; margin:auto; padding:42px 7%; }
+    .eyebrow { color:#c9a765; font-size:12px; letter-spacing:4px; margin-bottom:13px; }
+    .welcome { margin-bottom:30px; }
+    .welcome h1 { color:#ead5a5; font:36px Georgia,serif; margin-bottom:12px; }
+    .welcome p { color:#aab5c5; line-height:1.7; max-width:650px; }
+    .role-badge { display:inline-block; margin-top:15px; padding:8px 15px; background:#293044; border:1px solid #9b8050; color:#ead5a5; border-radius:25px; font-size:12px; letter-spacing:1px; font-weight:bold; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+    .card { background:linear-gradient(145deg,#18243a,#111a2b); border:1px solid #344057; padding:25px; border-radius:14px; transition:transform .25s,border-color .25s; }
+    .card:hover { transform:translateY(-5px); border-color:#c9a765; }
+    .icon { font-size:31px; margin-bottom:17px; }
+    .card h3 { color:#ead5a5; margin-bottom:10px; font:21px Georgia,serif; }
+    .card p { color:#aab5c5; font-size:14px; line-height:1.6; margin-bottom:18px; }
+    .card a { color:#d9bd7e; font-weight:bold; text-decoration:none; font-size:14px; }
+    .card a:hover { color:#fff0c9; }
+    .notice { background:#172337; border:1px solid #665b40; border-left:4px solid #c9a765; margin-top:28px; padding:22px; border-radius:10px; line-height:1.7; color:#d7dce5; }
+    .notice strong { color:#ead5a5; }
+    .access-denied { background:#3a2c1c; color:#f4d9a0; border:1px solid #80683f; padding:14px 18px; border-radius:8px; margin-bottom:22px; }
+    footer { text-align:center; padding:25px; color:#78869b; font-size:13px; border-top:1px solid #28344a; }
+    @media(max-width:600px) { header { padding:18px 5%; } .main { padding:30px 5%; } .welcome h1 { font-size:29px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h2>VoteConnect</h2>
+  <a href="/logout" class="logout">Logout ↗</a>
+</header>
+
+<div class="main">
+  <div class="access-denied" th:if="${param.accessDenied}">
+    You are not authorized to access that page.
+  </div>
+
+  <section class="welcome">
+    <div class="eyebrow">YOUR PERSONAL SPACE</div>
+    <h1>Welcome, <span th:text="${user.fullName}">User</span>!</h1>
+    <p>We're happy to have you here. Access voter information and assistance services through your personal dashboard.</p>
+    <span class="role-badge" th:text="${user.role == 'VOTER' ? 'VOTER ACCOUNT' : 'FAMILY MEMBER ACCOUNT'}">
+            USER ACCOUNT
+        </span>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <div class="icon">👤</div>
+      <h3>My Profile</h3>
+      <p>View your registered account information.</p>
+      <a href="/profile">View Profile →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">📋</div>
+      <h3>Voter Information</h3>
+      <p>Learn about voter registration and eligibility.</p>
+      <a href="/voter-info">Explore →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">📍</div>
+      <h3>Polling Station</h3>
+      <p>Get guidance on finding your assigned polling station.</p>
+      <a href="/polling-station">Find Details →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Family Assistance</h3>
+      <p>Explore support options for people who need assistance.</p>
+      <a href="/assistance">Get Support →</a>
+    </div>
+
+    <div class="card" th:if="${user.role == 'VOTER'}">
+      <div class="icon">🗳️</div>
+      <h3>Cast Your Vote</h3>
+      <p>View active elections and select your preferred candidate.</p>
+      <a th:href="@{/voter/elections}">View Available Elections →</a>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Important Information</strong>
+    <p>VoteConnect is an educational demonstration platform. It does not conduct official online voting or replace services provided by the Election Commission of India.</p>
+  </div>
+</div>
+
+<footer>© 2026 VoteConnect | Your Vote. Your Voice. Your Convenience.</footer>
+</body>
+</html>

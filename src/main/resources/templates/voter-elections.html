@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Elections | VoteConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                    radial-gradient(circle at top left, #263044, transparent 40%),
+                    #090d19;
+            color: #f5f0e6;
+        }
+
+        header {
+            background: rgba(16, 24, 39, 0.96);
+            border-bottom: 1px solid #46516a;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #ead5a5;
+            font: 26px Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        .back {
+            color: #ead5a5;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .eyebrow {
+            color: #c9a765;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 13px;
+        }
+
+        .container h1 {
+            color: #ead5a5;
+            font: 37px Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #aab5c5;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .success {
+            background: #153d32;
+            color: #8ce3b8;
+            border: 1px solid #347c60;
+        }
+
+        .warning {
+            background: #3b301c;
+            color: #f3d58e;
+            border: 1px solid #80683f;
+        }
+
+        .error {
+            background: #3b2028;
+            color: #ffb4bd;
+            border: 1px solid #854653;
+        }
+
+        .election-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #18243a, #111a2b);
+            padding: 28px;
+            border-radius: 15px;
+            margin-bottom: 23px;
+            border: 1px solid #344057;
+            border-left: 4px solid #c9a765;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .election-card:hover {
+            transform: translateY(-4px);
+            border-color: #c9a765;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .election-card h3 {
+            color: #ead5a5;
+            font: 25px Georgia, serif;
+            margin-bottom: 14px;
+        }
+
+        .description {
+            color: #b9c3d2;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .date-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .date-box {
+            background: #0c1423;
+            border: 1px solid #344057;
+            padding: 15px;
+            border-radius: 9px;
+        }
+
+        .date-box strong {
+            display: block;
+            color: #c9a765;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .date-box span {
+            color: #f5f0e6;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            background: #153d32;
+            color: #8ce3b8;
+            border: 1px solid #347c60;
+            padding: 7px 15px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .vote-button {
+            display: inline-block;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #ead5a5, #b88b42);
+            color: #111827;
+            padding: 13px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .vote-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(201, 167, 101, 0.2);
+        }
+
+        .empty {
+            background: #121b2d;
+            border: 1px solid #344057;
+            padding: 45px 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 17px;
+        }
+
+        .empty h3 {
+            color: #ead5a5;
+            font: 25px Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #aab5c5;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 45px;
+            border-top: 1px solid #28344a;
+            color: #758197;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            header h2 {
+                font-size: 21px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 15px;
+            }
+
+            .container h1 {
+                font-size: 30px;
+            }
+
+            .election-card {
+                padding: 21px;
+            }
+
+            .date-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>VoteConnect</h2>
+    <a th:href="@{/dashboard}" class="back">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="eyebrow">YOUR VOICE / YOUR CHOICE</div>
+
+    <h1>Available Elections</h1>
+
+    <p class="subtitle">
+        Explore active elections and make your choice.
+        Every vote represents a voice.
+    </p>
+
+    <!-- SUCCESS ALERT -->
+    <div th:if="${param.voteSuccess}" class="alert success">
+        ✓ Your vote has been submitted successfully!
+    </div>
+
+    <!-- WARNING ALERTS -->
+    <div th:if="${param.alreadyVoted}" class="alert warning">
+        ⚠ You have already voted in this election. Revoting is not allowed!
+    </div>
+
+    <div th:if="${param.notInVotingPeriod}" class="alert warning">
+        ⚠ Voting is currently not available. Please check the election schedule.
+    </div>
+
+    <!-- ERROR ALERTS -->
+    <div th:if="${param.invalidCandidate}" class="alert error">
+        ✕ Invalid candidate selected. Please try again.
+    </div>
+
+    <div th:if="${param.noCandidates}" class="alert error">
+        ✕ No candidates are available for this election.
+    </div>
+
+    <div th:if="${param.electionNotFound}" class="alert error">
+        ✕ Election not found.
+    </div>
+
+    <!-- EMPTY ELECTION LIST -->
+    <div th:if="${#lists.isEmpty(elections)}" class="empty">
+        <div class="empty-icon">🗳️</div>
+        <h3>No Active Elections</h3>
+        <p>There are currently no elections available for voting. Please check again later.</p>
+    </div>
+
+    <!-- ELECTION CARDS -->
+    <div th:each="election : ${elections}" class="election-card">
+
+        <h3 th:text="${election.title}">Election Title</h3>
+
+        <p class="description"
+           th:text="${election.description}">
+            Election description
+        </p>
+
+        <div class="date-details">
+
+            <div class="date-box">
+                <strong>STARTS</strong>
+                <span th:text="${election.startDateTime}"></span>
+            </div>
+
+            <div class="date-box">
+                <strong>ENDS</strong>
+                <span th:text="${election.endDateTime}"></span>
+            </div>
+
+        </div>
+
+        <span class="status">● ACTIVE ELECTION</span>
+
+        <br>
+
+        <a th:href="@{/voter/ballot(electionId=${election.id})}"
+           class="vote-button">
+            🗳️ Vote Now →
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 VOTECONNECT · YOUR VOTE. YOUR VOICE. YOUR CHOICE.
+</footer>
+
+</body>
+</html>

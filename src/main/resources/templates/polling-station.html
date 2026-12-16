@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Polling Station | VoteConnect</title>
+    <style>
+        * { box-sizing:border-box; }
+        body { margin:0; font-family:Arial,sans-serif; background:#090d19; color:#f5f0e6; line-height:1.7; }
+        .navbar { background:#101827; border-bottom:1px solid #3a3040; padding:20px 7%; color:#ead5a5; font:25px Georgia,serif; }
+        .container { max-width:900px; margin:38px auto; padding:20px; }
+        .eyebrow { color:#c9a765; font-size:12px; letter-spacing:4px; margin-bottom:12px; }
+        h1 { color:#ead5a5; font:37px Georgia,serif; margin-bottom:10px; }
+        .intro { color:#aab2c2; margin-bottom:25px; }
+        .section { background:#121b2d; border:1px solid #344057; border-radius:13px; padding:23px; margin:17px 0; }
+        h2 { color:#ead5a5; font:23px Georgia,serif; margin-bottom:10px; }
+        .section p,.section li { color:#c0c8d5; }
+        ul { padding-left:22px; }
+        li { margin:8px 0; }
+        .official-link { display:inline-block; margin-top:12px; padding:12px 18px; background:linear-gradient(135deg,#ead5a5,#b88b42); color:#101827; text-decoration:none; border-radius:8px; font-weight:bold; }
+        .official-link:hover { filter:brightness(1.1); }
+        .note { background:#30291d; border:1px solid #80683f; border-left:4px solid #c9a765; padding:18px; border-radius:9px; margin-top:20px; color:#ead5a5; }
+        .back { display:inline-block; margin-top:25px; color:#ead5a5; text-decoration:none; font-weight:bold; }
+        @media(max-width:600px) { .container { margin:22px auto; } h1 { font-size:30px; } .section { padding:18px; } }
+    </style>
+</head>
+<body>
+<div class="navbar">VoteConnect</div>
+<div class="container">
+    <div class="eyebrow">VOTER RESOURCE CENTRE</div>
+    <h1>Find Your Polling Station</h1>
+    <p class="intro">Find the official polling station assigned to you before election day.</p>
+
+    <div class="section">
+        <h2>01 / Search Using Your EPIC Number</h2>
+        <p>Visit the Election Commission's voter services portal. You can use the electoral search service to find your voter details and polling station.</p>
+        <a class="official-link" href="https://electoralsearch.eci.gov.in/" target="_blank" rel="noopener noreferrer">Search Electoral Details ↗</a>
+    </div>
+
+    <div class="section">
+        <h2>02 / Other Ways to Find Your Polling Station</h2>
+        <ul>
+            <li>Use the Voters' Service Portal.</li>
+            <li>Check your voter information through the official Voter Helpline app.</li>
+            <li>Contact your local Booth Level Officer (BLO).</li>
+            <li>Call the Election Commission helpline at 1950.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>03 / Before Election Day</h2>
+        <ul>
+            <li>Confirm your name is included in the electoral roll.</li>
+            <li>Check your polling station address.</li>
+            <li>Check the polling date and timings for your constituency.</li>
+            <li>Carry an accepted identity document.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>04 / Accessibility Assistance</h2>
+        <ul>
+            <li>Ask about wheelchair accessibility at your polling station.</li>
+            <li>Check the availability of ramps and other facilities.</li>
+            <li>Contact your BLO for assistance arrangements.</li>
+            <li>Senior citizens and persons with disabilities can check applicable election assistance provisions.</li>
+        </ul>
+    </div>
+
+    <div class="note">
+        <strong>Important:</strong>
+        VoteConnect provides guidance only. Your official polling station information must be verified through Election Commission services.
+    </div>
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+</div>
+</body>
+</html>

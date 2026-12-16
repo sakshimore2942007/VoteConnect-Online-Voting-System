@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | VoteConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: #100d1d;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.45);
+        }
+
+        /* BRAND PANEL */
+
+        .brand-panel {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            background:
+                    radial-gradient(circle at 80% 20%, rgba(220,190,255,0.2), transparent 35%),
+                    linear-gradient(145deg, #38215e, #211638 65%, #171126);
+            color: #fff;
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(229,205,255,0.18);
+            border-radius: 50%;
+            right: -140px;
+            bottom: -80px;
+            box-shadow: 0 0 0 35px rgba(229,205,255,0.03),
+            0 0 0 75px rgba(229,205,255,0.025);
+        }
+
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo span {
+            color: #e6c98d;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            padding: 9px 14px;
+            border: 1px solid rgba(230,201,141,0.5);
+            border-radius: 30px;
+            color: #f0dcae;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .brand-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .brand-content h2 span {
+            color: #e6c98d;
+        }
+
+        .brand-content p {
+            color: #d4c9e2;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 360px;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            color: #bdb0d0;
+            font-size: 12px;
+        }
+
+        /* LOGIN PANEL */
+
+        .login-panel {
+            background: #f8f5ef;
+            padding: 55px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-tag {
+            color: #7952a4;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #241936;
+            font-size: 37px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            color: #777080;
+            font-size: 14px;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #eee7f8;
+            color: #513576;
+            border: 1px solid #d9c9eb;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #352746;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            margin-bottom: 21px;
+            border: 1px solid #ddd5e4;
+            border-radius: 8px;
+            background: #fff;
+            color: #251a35;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #7952a4;
+            box-shadow: 0 0 0 3px rgba(121,82,164,0.12);
+        }
+
+        input::placeholder {
+            color: #aaa2b2;
+        }
+
+        .forgot {
+            display: block;
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 24px;
+            color: #7952a4;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .forgot:hover,
+        .form-link:hover {
+            color: #43265f;
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #68428f, #43265f);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 7px 18px rgba(67,38,95,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 23px rgba(67,38,95,0.3);
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 26px;
+            color: #777080;
+            font-size: 13px;
+        }
+
+        .form-link {
+            color: #68428f;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .note {
+            text-align: center;
+            color: #99919f;
+            font-size: 11px;
+            margin-top: 28px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 18px;
+            }
+
+            .main-container {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .brand-panel {
+                padding: 30px;
+                min-height: 260px;
+                gap: 35px;
+            }
+
+            .brand-content h2 {
+                font-size: 30px;
+            }
+
+            .brand-footer {
+                display: none;
+            }
+
+            .login-panel {
+                padding: 38px 28px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- LEFT BRAND PANEL -->
+
+    <section class="brand-panel">
+
+        <a href="/" class="brand-logo">
+            Vote<span>Connect</span> ✦
+        </a>
+
+        <div class="brand-content">
+
+            <div class="brand-tag">✦ YOUR VOICE MATTERS</div>
+
+            <h2>
+                Welcome Back.<br>
+                <span>Your Voice Awaits.</span>
+            </h2>
+
+            <p>
+                Stay connected with election information,
+                voter assistance and your digital election journey
+                through VoteConnect.
+            </p>
+
+        </div>
+
+        <div class="brand-footer">
+            Your Vote. Your Voice. Your Future.
+        </div>
+
+    </section>
+
+    <!-- RIGHT LOGIN PANEL -->
+
+    <section class="login-panel">
+
+        <div class="form-heading">
+
+            <div class="form-tag">Member Access</div>
+
+            <h1>Sign In</h1>
+
+            <p class="subtitle">
+                Enter your credentials to access your account.
+            </p>
+
+        </div>
+
+        <div th:if="${message}"
+             th:text="${message}"
+             class="message">
+        </div>
+
+        <form action="/login" method="post">
+
+            <label>Email Address</label>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   autocomplete="email"
+                   required>
+
+            <label>Password</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+
+            <a href="/forgot-password" class="forgot">
+                Forgot Password?
+            </a>
+
+            <button type="submit">
+                Login to VoteConnect &nbsp; →
+            </button>
+
+        </form>
+
+        <p class="register">
+            Don't have an account?
+            <a href="/register" class="form-link">Create Account</a>
+        </p>
+
+        <p class="note">
+            Your Vote. Your Voice. Your Convenience.<br>
+            VoteConnect does not conduct official online voting.
+        </p>
+
+    </section>
+
+</div>
+
+</body>
+</html>

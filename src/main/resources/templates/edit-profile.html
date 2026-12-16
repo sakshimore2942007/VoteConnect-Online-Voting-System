@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile | VoteConnect</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Arial,sans-serif; background:linear-gradient(135deg,#21142e,#38234c,#151020); color:#30213f; }
+    .navbar { padding:21px 7%; color:#f0dfb8; font:25px Georgia,serif; border-bottom:1px solid #654c76; }
+    .container { max-width:580px; margin:45px auto; padding:35px; background:#f7f3eb; border-radius:17px; box-shadow:0 20px 55px #0006; }
+    .eyebrow { color:#795a91; font-size:11px; letter-spacing:3px; margin-bottom:12px; }
+    h1 { color:#38234c; font:33px Georgia,serif; margin-bottom:10px; }
+    .intro { color:#786d7d; line-height:1.6; margin-bottom:20px; }
+    label { display:block; margin:19px 0 8px; color:#493458; font-weight:bold; font-size:14px; }
+    input { width:100%; padding:13px; border:1px solid #d5c9db; border-radius:9px; background:#fffdf9; font-size:15px; }
+    input:focus { outline:none; border-color:#7956a0; box-shadow:0 0 0 3px #7956a022; }
+    button { margin-top:24px; width:100%; padding:14px; border:0; border-radius:9px; background:linear-gradient(135deg,#76549b,#43275f); color:white; font-weight:bold; font-size:15px; cursor:pointer; }
+    button:hover { filter:brightness(1.1); }
+    .message { padding:12px; margin:15px 0; background:#e9def2; color:#51366e; border-radius:8px; line-height:1.5; }
+    .back { display:inline-block; margin-top:22px; color:#674487; text-decoration:none; font-weight:bold; }
+    @media(max-width:600px) { .container { margin:25px 15px; padding:26px 21px; } }
+  </style>
+</head>
+<body>
+<div class="navbar">VoteConnect</div>
+<div class="container">
+  <div class="eyebrow">ACCOUNT SETTINGS</div>
+  <h1>Edit Profile</h1>
+  <p class="intro">Keep your personal information up to date.</p>
+
+  <div class="message" th:if="${message}" th:text="${message}"></div>
+
+  <form action="/edit-profile" method="post">
+    <label>Full Name</label>
+    <input type="text" name="fullName" th:value="${user.fullName}" required>
+
+    <label>Mobile Number</label>
+    <input type="tel" name="mobile" th:value="${user.mobile}" required>
+
+    <button type="submit">Save Changes</button>
+  </form>
+
+  <a href="/profile" class="back">← Back to Profile</a>
+</div>
+</body>
+</html>

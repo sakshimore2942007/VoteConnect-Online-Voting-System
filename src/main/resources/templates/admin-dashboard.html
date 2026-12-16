@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | VoteConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #090d19;
+            color: #f5f0e6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #101827;
+            border-bottom: 1px solid #3a3040;
+            padding: 21px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 { color: #ead5a5; letter-spacing: 1px; }
+        header h2 span { color: #c9a765; }
+
+        .logout {
+            color: #ead5a5;
+            text-decoration: none;
+            border: 1px solid #80683f;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .logout:hover {
+            background: #c9a765;
+            color: #101522;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1250px;
+            margin: 42px auto;
+        }
+
+        .eyebrow {
+            color: #c9a765;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 {
+            color: #ead5a5;
+            font: 36px Georgia, serif;
+            margin-bottom: 10px;
+        }
+
+        .welcome p { color: #aab2c2; line-height: 1.6; }
+
+        .admin-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 7px 14px;
+            border: 1px solid #80683f;
+            color: #ead5a5;
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card, .section {
+            background: linear-gradient(145deg, #151f31, #101725);
+            border: 1px solid #344057;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .card h3 {
+            color: #aab2c2;
+            font-size: 14px;
+            margin-bottom: 18px;
+            font-weight: normal;
+        }
+
+        .number {
+            color: #ead5a5;
+            font: 42px Georgia, serif;
+        }
+
+        .section { margin-top: 25px; }
+
+        .section h2 {
+            color: #ead5a5;
+            font: 25px Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .section p { color: #aab2c2; line-height: 1.7; }
+
+        .action-btn {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 12px 18px;
+            background: linear-gradient(135deg, #ead5a5, #b88b42);
+            color: #111827;
+            text-decoration: none;
+            border: 0;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .action-btn:hover { filter: brightness(1.1); }
+
+        .election-card {
+            border: 1px solid #3a465b;
+            background: #0c1423;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 18px;
+        }
+
+        .election-card h3 {
+            color: #ead5a5;
+            font: 22px Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .election-card p {
+            margin: 8px 0;
+            color: #b7c0cf;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #3b3020;
+            color: #f0d59a;
+            border: 1px solid #80683f;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-top: 9px;
+        }
+
+        .delete-btn {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 12px 18px;
+            background: linear-gradient(135deg, #7e2937, #4d1724);
+            color: #ffe5e5;
+            border: 1px solid #a74756;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover { background: #a12e42; }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 9px;
+            margin-top: 22px;
+            line-height: 1.5;
+        }
+
+        .success {
+            background: #142c26;
+            border: 1px solid #397b60;
+            color: #a9e8c8;
+        }
+
+        .error {
+            background: #351b23;
+            border: 1px solid #984454;
+            color: #ffc0c9;
+        }
+
+        .empty { color: #aab2c2; margin-top: 18px; }
+
+        @media(max-width: 600px) {
+            .container { width: 92%; margin: 30px auto; }
+            header { padding: 18px 5%; }
+            .welcome h1 { font-size: 29px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Vote<span>Connect</span> <small>| ADMIN</small></h2>
+    <a th:href="@{/logout}" class="logout">Logout ↗</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <div class="eyebrow">CONTROL CENTER / 01</div>
+        <h1>Welcome, Administrator.</h1>
+        <p>Manage elections, candidates and platform activity from one place.</p>
+        <span class="admin-badge">✦ ADMIN ACCOUNT</span>
+    </div>
+
+    <!-- SUCCESS MESSAGES -->
+
+    <div th:if="${param.electionCreated}" class="message success">
+        New election created successfully!
+    </div>
+
+    <div th:if="${param.electionActivated}" class="message success">
+        Election activated successfully!
+    </div>
+
+    <div th:if="${param.electionDeleted}" class="message success">
+        Election, candidates and associated votes deleted successfully.
+    </div>
+
+    <div th:if="${param.cannotDeleteActive}" class="message error">
+        Active elections cannot be deleted. Complete the election first.
+    </div>
+
+    <div th:if="${param.electionNotFound}" class="message error">
+        Election not found.
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>TOTAL REGISTERED USERS</h3>
+            <div class="number" th:text="${totalUsers}">0</div>
+        </div>
+
+        <div class="card">
+            <h3>TOTAL ELECTIONS</h3>
+            <div class="number" th:text="${#lists.size(elections)}">0</div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Election Management</h2>
+        <p>Create a new election and configure its schedule before adding candidates.</p>
+
+        <a th:href="@{/admin/elections/create}" class="action-btn">
+            ＋ Create New Election
+        </a>
+    </div>
+
+    <div class="section">
+
+        <h2>Your Elections</h2>
+
+        <div th:if="${#lists.isEmpty(elections)}" class="empty">
+            No elections created yet.
+        </div>
+
+        <div th:each="election : ${elections}" class="election-card">
+
+            <h3 th:text="${election.title}">Election Title</h3>
+
+            <p th:text="${election.description}">Election description</p>
+
+            <p>
+                <strong>Start:</strong>
+                <span th:text="${election.startDateTime}"></span>
+            </p>
+
+            <p>
+                <strong>End:</strong>
+                <span th:text="${election.endDateTime}"></span>
+            </p>
+
+            <span class="status" th:text="${election.status}">DRAFT</span>
+
+            <br>
+
+            <a th:href="@{/admin/elections/candidates/add(electionId=${election.id})}"
+               class="action-btn">
+                Manage Candidates
+            </a>
+
+            <form th:if="${election.status == 'DRAFT'}"
+                  th:action="@{/admin/elections/activate}"
+                  method="post"
+                  style="margin-top: 12px;">
+
+                <input type="hidden"
+                       name="electionId"
+                       th:value="${election.id}">
+
+                <button type="submit" class="action-btn">
+                    Activate Election
+                </button>
+            </form>
+
+            <a th:href="@{/admin/elections/results(electionId=${election.id})}"
+               class="action-btn">
+                View Results
+            </a>
+
+            <!-- DELETE COMPLETED OR DRAFT ELECTION -->
+
+            <form th:if="${election.status == 'COMPLETED' or election.status == 'DRAFT'}"
+                  th:action="@{/admin/elections/delete}"
+                  method="post"
+                  style="margin-top: 12px;"
+                  onsubmit="return confirmDeleteElection(this);">
+
+                <input type="hidden"
+                       name="electionId"
+                       th:value="${election.id}">
+
+                <button type="submit" class="delete-btn">
+                    ✕ Delete Election
+                </button>
+
+            </form>
+
+            <p th:if="${election.status == 'ACTIVE'}"
+               style="color:#e5b77c; margin-top:15px; font-size:13px;">
+                🔒 Active elections cannot be deleted.
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function confirmDeleteElection(form) {
+
+        const confirmed = confirm(
+            "WARNING!\n\n" +
+            "Are you sure you want to permanently delete this election?\n\n" +
+            "All associated candidates, votes and election results will also be deleted.\n\n" +
+            "This action cannot be undone."
+        );
+
+        return confirmed;
+    }
+</script>
+
+</body>
+</html>
